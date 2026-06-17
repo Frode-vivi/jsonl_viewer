@@ -1,0 +1,99 @@
+{
+  "name": "jsonl-preview",
+  "displayName": "JSONL Preview",
+  "description": "Fast, lightweight JSONL previewer for VS Code with large-file friendly paging, virtual scrolling, and single-line editing.",
+  "version": "0.0.1",
+  "publisher": "Hickey",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Frode-vivi/jsonl_viewer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Frode-vivi/jsonl_viewer/issues"
+  },
+  "homepage": "https://github.com/Frode-vivi/jsonl_viewer#readme",
+  "keywords": [
+    "jsonl",
+    "json lines",
+    "preview",
+    "viewer",
+    "large files"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "galleryBanner": {
+    "color": "#1E1E1E",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onCommand:jsonlPreview.openPreview"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "jsonl",
+        "aliases": [
+          "JSON Lines",
+          "jsonl"
+        ],
+        "extensions": [
+          ".jsonl"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "jsonlPreview.openPreview",
+        "title": "Open JSONL Preview",
+        "category": "JSONL"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "jsonlPreview.openPreview",
+          "when": "resourceExtname == .jsonl || resourceLangId == jsonl",
+          "group": "navigation@20"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "jsonlPreview.openPreview",
+          "when": "resourceExtname == .jsonl || editorLangId == jsonl || resourceLangId == jsonl",
+          "group": "navigation@20"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "jsonlPreview.openPreview",
+          "when": "resourceExtname == .jsonl || resourceLangId == jsonl",
+          "group": "navigation@20"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "compile:production": "node esbuild.js --production",
+    "vscode:prepublish": "npm run compile:production",
+    "watch": "node esbuild.js --watch",
+    "test": "vitest run",
+    "lint": "tsc --noEmit",
+    "normalize:tab-jsonl": "node scripts/normalize-tab-jsonl.js",
+    "package": "npm run compile:production"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.28.1",
+    "typescript": "^5.5.3",
+    "vitest": "^4.1.9"
+  }
+}

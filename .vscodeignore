@@ -1,0 +1,15 @@
+node_modules
+.cache
+.tools
+src
+test-fixtures
+scripts
+.trae
+.vscode
+.gitignore
+*.log
+*.vsix
+tsconfig.json
+esbuild.js
+package-lock.json
+use-local-node.sh

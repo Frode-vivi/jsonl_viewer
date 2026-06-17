@@ -1,0 +1,9 @@
+node_modules/
+dist/
+test-fixtures/
+.cache/
+.tools/
+.trae/
+.vscode/
+*.log
+*.vsix
